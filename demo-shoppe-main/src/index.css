@@ -1,0 +1,179 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Luxury Organic Design System */
+
+@layer base {
+  :root {
+    /* Luxury organic color palette - warm earth tones */
+    --background: 40 33% 98%;
+    --foreground: 24 10% 10%;
+
+    --card: 40 30% 97%;
+    --card-foreground: 24 10% 10%;
+
+    --popover: 40 33% 98%;
+    --popover-foreground: 24 10% 10%;
+
+    /* Forest green primary */
+    --primary: 145 30% 25%;
+    --primary-foreground: 40 33% 98%;
+
+    /* Warm beige secondary */
+    --secondary: 35 30% 90%;
+    --secondary-foreground: 24 10% 15%;
+
+    /* Soft sage muted */
+    --muted: 90 10% 92%;
+    --muted-foreground: 24 5% 45%;
+
+    /* Gold accent */
+    --accent: 38 65% 50%;
+    --accent-foreground: 24 10% 10%;
+
+    --destructive: 0 65% 50%;
+    --destructive-foreground: 40 33% 98%;
+
+    --border: 35 20% 88%;
+    --input: 35 20% 88%;
+    --ring: 145 30% 25%;
+
+    --radius: 0.25rem;
+
+    /* Custom tokens */
+    --cream: 40 33% 96%;
+    --sage: 90 15% 75%;
+    --forest: 145 30% 25%;
+    --gold: 38 65% 50%;
+    --terracotta: 15 50% 55%;
+
+    --sidebar-background: 40 30% 97%;
+    --sidebar-foreground: 24 10% 10%;
+    --sidebar-primary: 145 30% 25%;
+    --sidebar-primary-foreground: 40 33% 98%;
+    --sidebar-accent: 35 30% 90%;
+    --sidebar-accent-foreground: 24 10% 15%;
+    --sidebar-border: 35 20% 88%;
+    --sidebar-ring: 145 30% 25%;
+  }
+
+  .dark {
+    --background: 24 10% 8%;
+    --foreground: 40 20% 95%;
+
+    --card: 24 10% 10%;
+    --card-foreground: 40 20% 95%;
+
+    --popover: 24 10% 8%;
+    --popover-foreground: 40 20% 95%;
+
+    --primary: 145 35% 45%;
+    --primary-foreground: 24 10% 8%;
+
+    --secondary: 24 10% 15%;
+    --secondary-foreground: 40 20% 95%;
+
+    --muted: 24 10% 18%;
+    --muted-foreground: 40 10% 60%;
+
+    --accent: 38 65% 55%;
+    --accent-foreground: 24 10% 8%;
+
+    --destructive: 0 55% 45%;
+    --destructive-foreground: 40 20% 95%;
+
+    --border: 24 10% 18%;
+    --input: 24 10% 18%;
+    --ring: 145 35% 45%;
+
+    --sidebar-background: 24 10% 10%;
+    --sidebar-foreground: 40 20% 95%;
+    --sidebar-primary: 145 35% 45%;
+    --sidebar-primary-foreground: 24 10% 8%;
+    --sidebar-accent: 24 10% 15%;
+    --sidebar-accent-foreground: 40 20% 95%;
+    --sidebar-border: 24 10% 18%;
+    --sidebar-ring: 145 35% 45%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Cormorant Garamond', serif;
+    @apply font-medium tracking-tight;
+  }
+}
+
+@layer components {
+  .luxury-container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .luxury-heading {
+    font-family: 'Cormorant Garamond', serif;
+    @apply text-4xl md:text-5xl lg:text-6xl font-light tracking-tight;
+  }
+
+  .luxury-subheading {
+    font-family: 'Cormorant Garamond', serif;
+    @apply text-2xl md:text-3xl font-light tracking-tight;
+  }
+
+  .luxury-button {
+    @apply px-8 py-3 bg-primary text-primary-foreground font-medium tracking-wide uppercase text-sm transition-all duration-300 hover:bg-primary/90;
+  }
+
+  .luxury-card {
+    @apply bg-card border border-border/50 shadow-sm hover:shadow-md transition-shadow duration-300;
+  }
+
+  .luxury-input {
+    @apply w-full px-4 py-3 border border-border bg-background focus:outline-none focus:ring-1 focus:ring-primary/50 transition-all duration-200;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.6s ease-out forwards;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.6s ease-out forwards;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}

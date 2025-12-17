@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CORS Test</title>
+</head>
+<body>
+    <h1>Supabase CORS Test</h1>
+    <div id="result">Testing...</div>
+
+    <script type="module">
+        // Test direct fetch to Supabase REST API
+        const SUPABASE_URL = 'https://ibfcjecyvmeetyypazxt.supabase.co';
+        const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImliZmNqZWN5dm1lZXR5eXBhenh0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjU0NTAzNzQsImV4cCI6MjA4MTAyNjM3NH0.7n9s26Tzy6ZkGISctv1O_va0WjDycnfT6JMDXp9m90k';
+        
+        document.getElementById('result').innerHTML = 'Testing direct fetch...';
+        
+        fetch(`${SUPABASE_URL}/rest/v1/products?select=count&limit=1`, {
+            method: 'GET',
+            headers: {
+                'apikey': SUPABASE_KEY,
+                'Authorization': `Bearer ${SUPABASE_KEY}`,
+                'Content-Type': 'application/json'
+            }
+        })
+        .then(response => {
+            document.getElementById('result').innerHTML = `Response status: ${response.status}<br>`;
+            return response.json();
+        })
+        .then(data => {
+            document.getElementById('result').innerHTML += `Success: ${JSON.stringify(data)}`;
+        })
+        .catch(error => {
+            document.getElementById('result').innerHTML += `Error: ${error.message}`;
+        });
+    </script>
+</body>
+</html>
